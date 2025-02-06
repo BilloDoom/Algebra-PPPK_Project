@@ -1,0 +1,87 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  OTHER
+}
+
+model Disease {
+  id       Int     @id @default(autoincrement())
+  name     String  @unique
+  medicalHistories MedicalHistory[]
+}
+
+model ExaminationType {
+  id        Int    @id @default(autoincrement())
+  shortName String @unique
+  fullName  String
+  examinations Examination[]
+}
+
+model Doctor {
+  id         Int       @id @default(autoincrement())
+  firstName  String
+  lastName   String
+  email      String  @unique
+  password   String
+  patients   Patient[]
+  Examination Examination[]
+}
+
+model Patient {
+  id             Int       @id @default(autoincrement())
+  firstName      String
+  lastName       String
+  OIB            String    @unique
+  dateOfBirth    DateTime
+  gender         Gender
+  medicalHistory MedicalHistory[]
+  examinations   Examination[]
+  Doctor         Doctor[]
+}
+
+model MedicalHistory {
+  id        Int     @id @default(autoincrement())
+  diseaseId Int
+  patientId Int
+  startDate DateTime
+  endDate   DateTime?
+  
+  disease   Disease @relation(fields: [diseaseId], references: [id])
+  patient   Patient @relation(fields: [patientId], references: [id])
+}
+
+model Examination {
+  id               Int      @id @default(autoincrement())
+  examinationTypeId Int
+  dateTime         DateTime
+  patientId        Int
+  doctorId         Int
+  patient          Patient  @relation(fields: [patientId], references: [id])
+  doctor           Doctor   @relation(fields: [doctorId], references: [id])
+  examinationType  ExaminationType @relation(fields: [examinationTypeId], references: [id])
+  prescriptions    Prescription[]
+  medicalFiles     MedicalFile[]
+}
+
+model Prescription {
+  id            Int       @id @default(autoincrement())
+  description   String
+  examinationId Int
+  examination   Examination @relation(fields: [examinationId], references: [id])
+}
+
+model MedicalFile {
+  id            Int       @id @default(autoincrement())
+  filePath      String
+  examinationId Int
+  examination   Examination @relation(fields: [examinationId], references: [id])
+}
