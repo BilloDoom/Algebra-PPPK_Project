@@ -11,10 +11,12 @@ app.use(bodyParser.json());
 const patientRoutes = require("./routes/patient");
 const examinationRoutes = require("./routes/examination");
 const examinationTypeRoutes = require("./routes/examinationType");
+const authRoutes = require("./routes/auth");
 
 app.use("/api/patients", patientRoutes);
 app.use("/api/examinations", examinationRoutes);
 app.use("/api/examination-types", examinationTypeRoutes);
+app.use("/auth", authRoutes);
 
 (async () => {
     if (process.env.NODE_ENV !== "development") {

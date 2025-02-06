@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import { Home, User, ClipboardList } from "lucide-react"; // Import icons
-import "../styles/sidebar.css"; // Sidebar styles
+import { Home, User, ClipboardList } from "lucide-react";
+import "../styles/sidebar.css";
 
 function SideBar() {
   return (
