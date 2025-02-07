@@ -7,7 +7,6 @@ const { PrismaClient } = require("@prisma/client");
 const prisma = new PrismaClient();
 const SECRET_KEY = process.env.JWT_SECRET;
 
-// Register Doctor
 router.post("/register", async (req, res) => {
   const { firstName, lastName, email, password } = req.body;
 
@@ -23,7 +22,6 @@ router.post("/register", async (req, res) => {
   }
 });
 
-// Login Doctor
 router.post("/login", async (req, res) => {
   const { email, password } = req.body;
 

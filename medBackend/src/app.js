@@ -8,14 +8,16 @@ const app = express();
 app.use(cors());
 app.use(bodyParser.json());
 
-const patientRoutes = require("./routes/patient");
-const examinationRoutes = require("./routes/examination");
-const examinationTypeRoutes = require("./routes/examinationType");
-const authRoutes = require("./routes/auth");
+const patientRoutes = require("./routes/patient.js");
+const examinationRoutes = require("./routes/examination.js");
+const examinationTypeRoutes = require("./routes/examinationType.js");
+const medicalHistoryRoutes = require("./routes/medicalHistory.js")
+const authRoutes = require("./routes/auth.js");
 
 app.use("/api/patients", patientRoutes);
 app.use("/api/examinations", examinationRoutes);
 app.use("/api/examination-types", examinationTypeRoutes);
+app.use("/api/medical-history", medicalHistoryRoutes);
 app.use("/auth", authRoutes);
 
 (async () => {

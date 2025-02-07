@@ -4,26 +4,21 @@ const { PrismaClient } = require("@prisma/client");
 const router = express.Router();
 const prisma = new PrismaClient();
 
-// ✅ CREATE a new patient
 router.post("/", async (req, res) => {
   try {
     const { firstName, lastName, OIB, dateOfBirth, gender } = req.body;
 
-    // Validate required fields
     if (!firstName || !lastName || !OIB || !dateOfBirth || !gender) {
       return res.status(400).json({ error: "All fields are required." });
     }
 
-    // Convert gender to uppercase to match Prisma enum
     const formattedGender = gender.toUpperCase();
 
-    // Check if gender is valid
     const validGenders = ["MALE", "FEMALE", "OTHER"];
     if (!validGenders.includes(formattedGender)) {
       return res.status(400).json({ error: `Invalid gender value. Must be one of ${validGenders.join(", ")}` });
     }
 
-    // Check if OIB is unique
     const existingPatient = await prisma.patient.findUnique({ where: { OIB } });
     if (existingPatient) {
       return res.status(409).json({ error: "OIB already exists." });
@@ -35,7 +30,7 @@ router.post("/", async (req, res) => {
         lastName,
         OIB,
         dateOfBirth: new Date(dateOfBirth),
-        gender: formattedGender, // Corrected gender value
+        gender: formattedGender,
       },
     });
 
@@ -46,8 +41,6 @@ router.post("/", async (req, res) => {
   }
 });
 
-
-// ✅ READ all patients
 router.get("/", async (req, res) => {
   try {
     const patients = await prisma.patient.findMany({
@@ -60,7 +53,6 @@ router.get("/", async (req, res) => {
   }
 });
 
-// ✅ READ a single patient by ID
 router.get("/:id", async (req, res) => {
   try {
     const { id } = req.params;
@@ -85,7 +77,6 @@ router.get("/:id", async (req, res) => {
   }
 });
 
-// ✅ UPDATE a patient
 router.put("/:id", async (req, res) => {
   try {
     const { id } = req.params;
@@ -103,7 +94,6 @@ router.put("/:id", async (req, res) => {
       return res.status(404).json({ error: "Patient not found." });
     }
 
-    // Check if the updated OIB already exists for another patient
     if (OIB && OIB !== existingPatient.OIB) {
       const OIBExists = await prisma.patient.findUnique({ where: { OIB } });
       if (OIBExists) {
@@ -123,7 +113,6 @@ router.put("/:id", async (req, res) => {
   }
 });
 
-// ✅ DELETE a patient
 router.delete("/:id", async (req, res) => {
   try {
     const { id } = req.params;
