@@ -94,6 +94,13 @@ router.put("/:id", async (req, res) => {
       return res.status(404).json({ error: "Patient not found." });
     }
 
+    const formattedGender = gender.toUpperCase();
+
+    const validGenders = ["MALE", "FEMALE", "OTHER"];
+    if (!validGenders.includes(formattedGender)) {
+      return res.status(400).json({ error: `Invalid gender value. Must be one of ${validGenders.join(", ")}` });
+    }
+
     if (OIB && OIB !== existingPatient.OIB) {
       const OIBExists = await prisma.patient.findUnique({ where: { OIB } });
       if (OIBExists) {
@@ -103,7 +110,7 @@ router.put("/:id", async (req, res) => {
 
     const updatedPatient = await prisma.patient.update({
       where: { id: parseInt(id) },
-      data: { firstName, lastName, OIB, dateOfBirth: new Date(dateOfBirth), gender },
+      data: { firstName, lastName, OIB, dateOfBirth: new Date(dateOfBirth), gender: formattedGender },
     });
 
     res.json(updatedPatient);

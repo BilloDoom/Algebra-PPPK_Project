@@ -4,6 +4,7 @@ import Patients from "./pages/Patients";
 import SideBar from "./components/SideBar";
 import Login from "./pages/auth/login";
 import Register from "./pages/auth/register";
+import Diseases from "./pages/Diseases";
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
           <Route path="/patients" element={<Patients />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
+          <Route path="/diseases" element={<Diseases />} />
         </Routes>
       </div>
     </div>

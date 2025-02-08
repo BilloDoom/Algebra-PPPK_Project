@@ -12,13 +12,20 @@ const patientRoutes = require("./routes/patient.js");
 const examinationRoutes = require("./routes/examination.js");
 const examinationTypeRoutes = require("./routes/examinationType.js");
 const medicalHistoryRoutes = require("./routes/medicalHistory.js")
+const medicalFileRoutes = require("./routes/medicalFile.js")
+const prescriptionRoutes = require("./routes/prescription.js")
+const diseaseRoutes = require("./routes/disease");
 const authRoutes = require("./routes/auth.js");
 
 app.use("/api/patients", patientRoutes);
 app.use("/api/examinations", examinationRoutes);
 app.use("/api/examination-types", examinationTypeRoutes);
 app.use("/api/medical-history", medicalHistoryRoutes);
+app.use("/api/medical-file", medicalFileRoutes);
+app.use("/api/prescription", prescriptionRoutes);
+app.use("/api/diseases", diseaseRoutes);
 app.use("/auth", authRoutes);
+
 
 (async () => {
     if (process.env.NODE_ENV !== "development") {
