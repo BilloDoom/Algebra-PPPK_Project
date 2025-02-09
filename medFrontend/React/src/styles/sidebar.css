@@ -1,20 +1,32 @@
 .sidebar {
-    width: 250px;
+    width: 60px;
     height: 100vh;
     background-color: var(--secondary);
     color: white;
-    padding: 20px;
+    padding: 20px 10px;
     position: fixed;
     display: flex;
     flex-direction: column;
     gap: 20px;
     border-right: 2px solid var(--border);
+    transition: width 0.3s ease-in-out;
+    overflow: hidden;
+}
+
+.sidebar.expanded {
+    width: 250px;
+}
+
+.sidebar.selected {
+    background-color: var(--hover);
+    color: var(--primary);
 }
 
 .logo {
     font-size: 1.5rem;
     font-weight: bold;
     text-align: center;
+    transition: opacity 0.3s ease-in-out;
 }
 
 .sidebar nav ul {
@@ -36,9 +48,27 @@
     padding: 10px;
     border-radius: 6px;
     transition: 0.3s ease-in-out;
+    white-space: nowrap;
 }
 
 .sidebar nav ul li a:hover {
     background-color: var(--hover);
     color: var(--primary);
 }
+
+.sidebar.expanded .logo {
+    opacity: 1;
+}
+
+.sidebar:not(.expanded) .logo {
+    opacity: 0.9;
+}
+
+.sidebar:not(.expanded) nav ul li a span {
+    display: none;
+}
+
+.sidebar.expanded nav ul li a span {
+    display: inline;
+}
+

@@ -1,4 +1,4 @@
-import { Home, User, ClipboardList, Dna } from "lucide-react";
+import { Home, User, ClipboardList, Dna, PillBottle } from "lucide-react";
 
 export const navLinks = [
   {
@@ -26,5 +26,10 @@ export const navLinks = [
     text: "Diseases",
     href: "/diseases",
     icon: Dna,
+  },
+  {
+    text: "Prescriptions",
+    href: "/prescriptions",
+    icon: PillBottle,
   },
 ];
