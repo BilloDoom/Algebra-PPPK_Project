@@ -8,15 +8,17 @@ from selenium.webdriver.chrome.options import Options
 from webdriver_manager.chrome import ChromeDriverManager
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
-DOWNLOAD_CACHE_FILE = os.path.join(DATA_DIR, "tcga_download_links.txt")
+GENE_EXPRESSION_FILE = os.path.join(DATA_DIR, "tcga_download_links.txt")
+SURVIVAL_DATA_FILE = os.path.join(DATA_DIR, "survival_data_download_links.txt")
 
 TCGA_HUB_URL = "https://xenabrowser.net/datapages/?hub=https://tcga.xenahubs.net:443"
-BASE_DOWNLOAD_URL = "https://tcga-xena-hub.s3.us-east-1.amazonaws.com/download/TCGA.{}.sampleMap%2FHiSeqV2_PANCAN.gz"
+BASE_GENE_EXPRESSION_URL = "https://tcga-xena-hub.s3.us-east-1.amazonaws.com/download/TCGA.{}.sampleMap%2FHiSeqV2_PANCAN.gz"
+BASE_SURVIVAL_URL = "https://tcga-xena-hub.s3.us-east-1.amazonaws.com/download/survival%2F{}_survival.txt"
 
 os.makedirs(DATA_DIR, exist_ok=True)
 
 def fetch_tcga_links():
-    print("Scrape started...")
+    print("Scraping TCGA data links...")
 
     options = Options()
     options.add_argument("--headless")
@@ -26,7 +28,6 @@ def fetch_tcga_links():
     service = Service(ChromeDriverManager().install())
     driver = webdriver.Chrome(service=service, options=options)
 
-    print("Fetching TCGA data links...")
     driver.get(TCGA_HUB_URL)
     time.sleep(5)
 
@@ -41,29 +42,39 @@ def extract_cohort_code(url):
     return match.group(1) if match else None
 
 if __name__ == "__main__":
-    if os.path.exists(DOWNLOAD_CACHE_FILE):
-        cnt = input("File already exists, scraping will overwrite the file\nDo you wish to continue(y/n): ")
+    for file_path, file_desc in [(GENE_EXPRESSION_FILE, "gene expression"), (SURVIVAL_DATA_FILE, "clinical survival")]:
+        if os.path.exists(file_path):
+            cnt = input(f"{file_desc.capitalize()} download file already exists, executing the scaraper will overwrite the existing file.\nDo you want to continue(y/n): ").strip().lower()
+            if cnt == "y":
+                os.remove(file_path)
+                print(f"Old {file_desc} download file deleted.")
 
-    cnt = cnt.lower()
+    parent_links = fetch_tcga_links()
 
-    if cnt == "y":
-        if os.path.exists(DOWNLOAD_CACHE_FILE):
-            os.remove(DOWNLOAD_CACHE_FILE)
-            print("Cache deleted.\n")
+    gene_expression_links = []
+    survival_links = []
 
-        parent_links = fetch_tcga_links()
+    for link in parent_links:
+        cohort_code = extract_cohort_code(link)
+        if cohort_code:
+            gene_expression_links.append(f"{cohort_code}: {BASE_GENE_EXPRESSION_URL.format(cohort_code)}")
 
-        download_links = []
-        for link in parent_links:
-            cohort_code = extract_cohort_code(link)
-            if cohort_code:
-                download_url = BASE_DOWNLOAD_URL.format(cohort_code)
-                download_links.append(f"{cohort_code}: {download_url}")
+            survival_links.append(f"{cohort_code}: {BASE_SURVIVAL_URL.format(cohort_code)}")
 
-        with open(DOWNLOAD_CACHE_FILE, "w") as file:
-            for entry in download_links:
+    if gene_expression_links:
+        with open(GENE_EXPRESSION_FILE, "w") as file:
+            for entry in gene_expression_links:
                 file.write(entry + "\n")
+        print("\nGene expression download links saved to 'data/tcga_download_links.txt'")
 
-        print("\nDownload links have been cached in 'data/tcga_download_links.txt':")
-        for entry in download_links:
-            print(entry)
+    if survival_links:
+        with open(SURVIVAL_DATA_FILE, "w") as file:
+            for entry in survival_links:
+                file.write(entry + "\n")
+        print("\nClinical survival data links saved to 'data/survival_data_download_links.txt'")
+
+    print("\nSample Gene Expression Link:")
+    print(gene_expression_links[0] if gene_expression_links else "No links found.")
+
+    print("\nSample Clinical Survival Link:")
+    print(survival_links[0] if survival_links else "No links found.")
