@@ -16,6 +16,7 @@ const medicalFileRoutes = require("./routes/medicalFile.js")
 const prescriptionRoutes = require("./routes/prescription.js")
 const diseaseRoutes = require("./routes/disease");
 const authRoutes = require("./routes/auth.js");
+const doctorRoutes = require("./routes/doctors.js");
 
 app.use("/api/patients", patientRoutes);
 app.use("/api/examinations", examinationRoutes);
@@ -25,6 +26,7 @@ app.use("/api/medical-file", medicalFileRoutes);
 app.use("/api/prescription", prescriptionRoutes);
 app.use("/api/diseases", diseaseRoutes);
 app.use("/auth", authRoutes);
+app.use("/api/doctors", doctorRoutes);
 
 
 (async () => {

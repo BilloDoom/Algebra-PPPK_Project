@@ -23,6 +23,18 @@ router.get("/:id", async (req, res) => {
     }
 });
 
+router.get("/patient/:patientId", async (req, res) => {
+    try {
+        const histories = await prisma.medicalHistory.findMany({
+            where: { patientId: parseInt(req.params.patientId) },
+            include: { disease: true, patient: true }
+        });
+        res.json(histories);
+    } catch (error) {
+        res.status(500).json({ message: "Error retrieving medical histories", error });
+    }
+});
+
 router.post("/", async (req, res) => {
     try {
         const { diseaseId, patientId, startDate, endDate } = req.body;

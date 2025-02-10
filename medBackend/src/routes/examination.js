@@ -47,10 +47,10 @@ router.post("/", async (req, res) => {
   try {
     const newExamination = await prisma.examination.create({
       data: {
-        examinationTypeId,
+        examinationTypeId: parseInt(examinationTypeId),
         dateTime: new Date(dateTime),
-        patientId,
-        doctorId,
+        patientId: parseInt(patientId),
+        doctorId: parseInt(doctorId),
       },
     });
     res.status(201).json(newExamination);

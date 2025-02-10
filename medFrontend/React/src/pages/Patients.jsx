@@ -1,4 +1,4 @@
-import PatientsList from "../components/PatientsList";
+import PatientsList from "../components/patient/PatientsList";
 
 function Patients() {
   return (

@@ -7,7 +7,9 @@ import Register from "./pages/auth/register";
 import Diseases from "./pages/Diseases";
 import Examinations from "./pages/Examinations";
 import Prescriptions from "./pages/Prescriptions";
-import PatientDetails from "./components/PatientDetails";
+import PatientDetails from "./components/patient/PatientDetails";
+import AddPatient from "./components/patient/AddPatient ";
+import EditPatient from "./components/patient/EditPatient";
 
 function App() {
   return (
@@ -16,10 +18,15 @@ function App() {
       <div className="main-content">
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/patients" element={<Patients />} />
-          <Route path="/patients/:id" element={<PatientDetails />} />
+
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
+          
+          <Route path="/patients" element={<Patients />} />
+          <Route path="/patients/:id" element={<PatientDetails />} />
+          <Route path="/patients/add" element={<AddPatient />} />
+          <Route path="/patients/edit/:id" element={<EditPatient />} />
+
           <Route path="/diseases" element={<Diseases />} />
           <Route path="/examinations" element={<Examinations />} />
           <Route path="/prescriptions" element={<Prescriptions />} />

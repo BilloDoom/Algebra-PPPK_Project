@@ -13,7 +13,6 @@ function SideBar() {
       onMouseEnter={() => setIsExpanded(true)} 
       onMouseLeave={() => setIsExpanded(false)}
     >
-      <h2 className="logo">{isExpanded ? "MedSys" : "M"}</h2>
       <nav>
         <ul>
           {navLinks.map((item, index) =>

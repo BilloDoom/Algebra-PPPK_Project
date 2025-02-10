@@ -18,6 +18,10 @@ router.post("/", async (req, res) => {
     const formattedGender = gender.toUpperCase();
     const validGenders = ["MALE", "FEMALE", "OTHER"];
 
+    if (!/^\d{11}$/.test(OIB)) {
+      return res.status(400).json({ error: "OIB must be exactly 11 digits." });
+    }
+
     if (!validGenders.includes(formattedGender)) {
       return res.status(400).json({ error: `Invalid gender value. Must be one of ${validGenders.join(", ")}` });
     }
@@ -54,10 +58,10 @@ router.get("/", async (req, res) => {
     const patients = await prisma.patient.findMany({
       include: expand
         ? {
-            medicalHistory: { include: { disease: true } },
-            examinations: { include: { examinationType: true, doctor: true } },
-            Doctor: { select: { id: true, firstName: true, lastName: true, email: true } },
-          }
+          medicalHistory: { include: { disease: true } },
+          examinations: { include: { examinationType: true, doctor: true } },
+          Doctor: { select: { id: true, firstName: true, lastName: true, email: true } },
+        }
         : {},
     });
 
@@ -80,10 +84,10 @@ router.get("/:id", async (req, res) => {
       where: { id: parseInt(id) },
       include: expand
         ? {
-            medicalHistory: { include: { disease: true } },
-            examinations: { include: { examinationType: true, doctor: true, prescriptions: true } },
-            Doctor: { select: { id: true, firstName: true, lastName: true, email: true } },
-          }
+          medicalHistory: { include: { disease: true } },
+          examinations: { include: { examinationType: true, doctor: true, prescriptions: true } },
+          Doctor: { select: { id: true, firstName: true, lastName: true, email: true } },
+        }
         : {},
     });
 
