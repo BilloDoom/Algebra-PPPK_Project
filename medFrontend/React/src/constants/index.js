@@ -3,7 +3,7 @@ import { Home, User, ClipboardList, Dna, PillBottle, FileClock } from "lucide-re
 export const navLinks = [
   {
     text: "Home",
-    href: "/home",
+    href: "/",
     icon: Home,
   },
   {

@@ -62,6 +62,28 @@ const PatientDetails = () => {
     }
   };
 
+  const deleteExamination = async (examId) => {
+    if (!window.confirm("Are you sure you want to delete this examination?")) return;
+
+    try {
+      await api.delete(`/api/examinations/${examId}`);
+      fetchPatientDetails();
+    } catch (err) {
+      setError("Failed to delete examination");
+    }
+  };
+
+  const deleteMedicalHistory = async (historyId) => {
+    if (!window.confirm("Are you sure you want to delete this medical history?")) return;
+
+    try {
+      await api.delete(`/api/medical-history/${historyId}`);
+      fetchMedicalHistory();
+    } catch (err) {
+      setError("Failed to delete medical history");
+    }
+  };
+
   if (loading) return <p>Loading patient details...</p>;
   if (error) return <p>{error}</p>;
 
@@ -85,6 +107,7 @@ const PatientDetails = () => {
             <th>Examination Type</th>
             <th>Date</th>
             <th>Doctor</th>
+            <th>Action</th>
           </tr>
         </thead>
         <tbody>
@@ -94,10 +117,13 @@ const PatientDetails = () => {
                 <td>{exam.examinationType.fullName}</td>
                 <td>{new Date(exam.dateTime).toLocaleString()}</td>
                 <td>{exam.doctor.firstName} {exam.doctor.lastName}</td>
+                <td>
+                  <button className="delete-btn" onClick={() => deleteExamination(exam.id)}>Delete</button>
+                </td>
               </tr>
             ))
           ) : (
-            <tr><td colSpan="3">No examinations found.</td></tr>
+            <tr><td colSpan="4">No examinations found.</td></tr>
           )}
         </tbody>
       </table>
@@ -109,6 +135,7 @@ const PatientDetails = () => {
           <tr>
             <th>Disease</th>
             <th>Start Date</th>
+            <th>Action</th>
           </tr>
         </thead>
         <tbody>
@@ -117,10 +144,13 @@ const PatientDetails = () => {
               <tr key={history.id}>
                 <td>{history.disease.name}</td>
                 <td>{new Date(history.startDate).toLocaleDateString()}</td>
+                <td>
+                  <button className="delete-btn" onClick={() => deleteMedicalHistory(history.id)}>Delete</button>
+                </td>
               </tr>
             ))
           ) : (
-            <tr><td colSpan="2">No active medical histories.</td></tr>
+            <tr><td colSpan="3">No active medical histories.</td></tr>
           )}
         </tbody>
       </table>
@@ -132,6 +162,7 @@ const PatientDetails = () => {
             <th>Disease</th>
             <th>Start Date</th>
             <th>End Date</th>
+            <th>Action</th>
           </tr>
         </thead>
         <tbody>
@@ -141,10 +172,13 @@ const PatientDetails = () => {
                 <td>{history.disease.name}</td>
                 <td>{new Date(history.startDate).toLocaleDateString()}</td>
                 <td>{new Date(history.endDate).toLocaleDateString()}</td>
+                <td>
+                  <button className="delete-btn" onClick={() => deleteMedicalHistory(history.id)}>Delete</button>
+                </td>
               </tr>
             ))
           ) : (
-            <tr><td colSpan="3">No ended medical histories.</td></tr>
+            <tr><td colSpan="4">No ended medical histories.</td></tr>
           )}
         </tbody>
       </table>

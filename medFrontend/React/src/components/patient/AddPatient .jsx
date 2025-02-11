@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../../constants/api";
+import "../../styles/addPatient.css";
 
 const AddPatient = () => {
   const navigate = useNavigate();
@@ -26,7 +27,7 @@ const AddPatient = () => {
 
     try {
       await api.post("/api/patients", formData);
-      navigate("/patients"); // Redirect to patient list
+      navigate("/patients");
     } catch (err) {
       setError(err.response?.data?.error || "Failed to add patient.");
     } finally {
@@ -35,10 +36,10 @@ const AddPatient = () => {
   };
 
   return (
-    <div style={{ padding: "20px", maxWidth: "500px", margin: "auto" }}>
+    <div className="add-patient-container">
       <h2>Add New Patient</h2>
-      {error && <p style={{ color: "red" }}>{error}</p>}
-      <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+      {error && <p className="error-message">{error}</p>}
+      <form onSubmit={handleSubmit} className="add-patient-form">
         <input type="text" name="firstName" placeholder="First Name" required onChange={handleChange} />
         <input type="text" name="lastName" placeholder="Last Name" required onChange={handleChange} />
         <input type="text" name="OIB" placeholder="OIB" required onChange={handleChange} />
@@ -49,7 +50,7 @@ const AddPatient = () => {
           <option value="FEMALE">Female</option>
           <option value="OTHER">Other</option>
         </select>
-        <button type="submit" disabled={loading} style={{ padding: "10px", cursor: "pointer" }}>
+        <button type="submit" className="add-patient-btn" disabled={loading}>
           {loading ? "Adding..." : "Add Patient"}
         </button>
       </form>

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import api from "../../constants/api";
+import "../../styles/patientsList.css";
 
 const PatientsList = () => {
   const [patients, setPatients] = useState([]);
@@ -38,29 +39,29 @@ const PatientsList = () => {
   if (error) return <p>{error}</p>;
 
   return (
-    <div style={{ padding: "20px" }}>
+    <div className="patients-list-container">
       <h2>Patient List</h2>
-      <Link to="/patients/add" style={{ marginBottom: "10px", display: "block" }}>
-        <button>Add Patient</button>
+      <Link to="/patients/add" className="add-patient-btn">
+        Add Patient
       </Link>
-      <ul>
+      <ul className="patient-list">
         {patients.length > 0 ? (
           patients.map((patient) => (
-            <li key={patient.id} style={{ borderBottom: "1px solid #ddd", padding: "10px" }}>
+            <li key={patient.id} className="patient-item">
               <strong>Name:</strong> {patient.firstName} {patient.lastName} <br />
               <strong>OIB:</strong> {patient.OIB} <br />
               <strong>Gender:</strong> {patient.gender} <br />
 
-              <div style={{ marginTop: "10px" }}>
-                <Link to={`/patients/${patient.id}`} style={{ marginRight: "10px" }}>
-                  <button>View Details</button>
+              <div className="patient-actions">
+                <Link to={`/patients/${patient.id}`} className="patient-btn view-btn">
+                  View Details
                 </Link>
 
-                <button onClick={() => navigate(`/patients/edit/${patient.id}`)} style={{ marginRight: "10px" }}>
+                <button onClick={() => navigate(`/patients/edit/${patient.id}`)} className="patient-btn edit-btn">
                   Edit
                 </button>
 
-                <button onClick={() => handleDelete(patient.id)} style={{ backgroundColor: "red", color: "white" }}>
+                <button onClick={() => handleDelete(patient.id)} className="patient-btn delete-btn">
                   Delete
                 </button>
               </div>

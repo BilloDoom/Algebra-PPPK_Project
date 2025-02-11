@@ -56,7 +56,7 @@ model MedicalHistory {
   endDate   DateTime?
   
   disease   Disease @relation(fields: [diseaseId], references: [id])
-  patient   Patient @relation(fields: [patientId], references: [id])
+  patient   Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
 }
 
 model Examination {
@@ -65,7 +65,7 @@ model Examination {
   dateTime         DateTime
   patientId        Int
   doctorId         Int
-  patient          Patient  @relation(fields: [patientId], references: [id])
+  patient          Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
   doctor           Doctor   @relation(fields: [doctorId], references: [id])
   examinationType  ExaminationType @relation(fields: [examinationTypeId], references: [id])
   prescriptions    Prescription[]
@@ -76,12 +76,12 @@ model Prescription {
   id            Int       @id @default(autoincrement())
   description   String
   examinationId Int
-  examination   Examination @relation(fields: [examinationId], references: [id])
+  examination   Examination @relation(fields: [examinationId], references: [id], onDelete: Cascade)
 }
 
 model MedicalFile {
   id            Int       @id @default(autoincrement())
   filePath      String
   examinationId Int
-  examination   Examination @relation(fields: [examinationId], references: [id])
+  examination   Examination @relation(fields: [examinationId], references: [id], onDelete: Cascade)
 }

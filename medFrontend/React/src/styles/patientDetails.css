@@ -10,12 +10,16 @@
 }
 
 /* Headings */
-.patient-details-container h2, 
+.patient-details-container h2,
 .patient-details-container h3 {
-    color: var(--primary);
+    color: var(--text);
     border-bottom: 2px solid var(--border);
     padding-bottom: 5px;
     margin-bottom: 15px;
+}
+
+.patient-details-container h3 {
+    margin-top: 2rem;
 }
 
 /* Patient Info */
@@ -34,7 +38,7 @@
     overflow: hidden;
 }
 
-.patient-table th, 
+.patient-table th,
 .patient-table td {
     padding: 12px;
     text-align: left;
@@ -90,6 +94,20 @@
 .medical-history-form button:hover {
     background-color: var(--hover);
 }
+
+.delete-btn {
+    background-color: red;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.delete-btn:hover {
+    background-color: darkred;
+}
+
 
 /* Responsive Design */
 @media (max-width: 768px) {

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import api from "../../constants/api";
+import "../../styles/editPatient.css";
 
 const EditPatientForm = () => {
   const { id } = useParams();
@@ -30,10 +31,9 @@ const EditPatientForm = () => {
         firstName: patientData.firstName,
         lastName: patientData.lastName,
         OIB: patientData.OIB,
-        dateOfBirth: patientData.dateOfBirth.split("T")[0], // Format date
+        dateOfBirth: patientData.dateOfBirth.split("T")[0],
         gender: patientData.gender,
       });
-
     } catch (err) {
       setError("Failed to fetch patient details.");
     } finally {
@@ -66,9 +66,9 @@ const EditPatientForm = () => {
   if (error) return <p>{error}</p>;
 
   return (
-    <div style={{ padding: "20px" }}>
+    <div className="edit-patient-container">
       <h2>Edit Patient</h2>
-      <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+      <form onSubmit={handleSubmit} className="edit-patient-form">
         <label>
           First Name:
           <input type="text" name="firstName" value={patient.firstName} onChange={handleChange} required />
@@ -98,10 +98,12 @@ const EditPatientForm = () => {
           </select>
         </label>
 
-        <button type="submit">Update Patient</button>
-        <button type="button" onClick={() => navigate("/patients")} style={{ backgroundColor: "gray" }}>
-          Cancel
-        </button>
+        <div className="button-group">
+          <button type="submit" className="update-btn">Update Patient</button>
+          <button type="button" className="cancel-btn" onClick={() => navigate("/patients")}>
+            Cancel
+          </button>
+        </div>
       </form>
     </div>
   );

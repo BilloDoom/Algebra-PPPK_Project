@@ -3,7 +3,10 @@
         "src"
     ],
     "ignore": [
-        "src/utils/seed.js"
+        "src/utils/seed.js",
+        "src/utils/seedPatients.js",
+        "src/utils/seedMedicalHistory.js",
+        "src/utils/seedExaminations.js"
     ],
     "ext": "js,json"
 }
