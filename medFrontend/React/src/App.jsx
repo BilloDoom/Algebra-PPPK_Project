@@ -10,6 +10,7 @@ import Prescriptions from "./pages/Prescriptions";
 import PatientDetails from "./components/patient/PatientDetails";
 import AddPatient from "./components/patient/AddPatient ";
 import EditPatient from "./components/patient/EditPatient";
+import MedicalHistory from "./pages/MedicalHistory";
 
 function App() {
   return (
@@ -27,8 +28,10 @@ function App() {
           <Route path="/patients/add" element={<AddPatient />} />
           <Route path="/patients/edit/:id" element={<EditPatient />} />
 
-          <Route path="/diseases" element={<Diseases />} />
           <Route path="/examinations" element={<Examinations />} />
+          <Route path="/medical-history" element={<MedicalHistory />} />
+
+          <Route path="/diseases" element={<Diseases />} />
           <Route path="/prescriptions" element={<Prescriptions />} />
         </Routes>
       </div>

@@ -1,9 +1,11 @@
 * {
-    --primary: #233d8cff;
-    --secondary: #192a62ff;
-    --background: #0c142cff;
-    --border: #0e1635ff;
-    --hover: #0f1a3cff;
+    --primary: #1e293b;
+    --secondary: #334155;
+    --background: #0f172a;
+    --border: #1e293b;
+    --hover: #2c3e50;
+    --text: #e2e8f0;
+
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -13,7 +15,13 @@
 body {
     background-color: var(--background);
     display: flex;
-    color: white;
+    color: var(--text);
+    width: 100vw;
+    height: 100vh;
+}
+
+#root{
+    width: 100%;
 }
 
 .app-container {
@@ -29,8 +37,57 @@ body {
 
 .page {
     padding: 20px;
-    background: white;
+    background: var(--secondary);
     border-radius: 8px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-    color: var(--background);
+    color: var(--text);
+}
+
+.table-container {
+    margin-top: 20px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--primary);
+    color: var(--text);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th,
+td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+th {
+    background: var(--secondary);
+}
+
+tr:hover {
+    background: var(--hover);
+    transition: 0.3s;
+}
+
+.loader {
+    width: 100%;
+    height: 150px;
+    background: linear-gradient(90deg, var(--secondary), var(--hover), var(--secondary));
+    background-size: 200% 100%;
+    border-radius: 8px;
+    animation: loadingAnimation 1.5s infinite linear;
+}
+
+@keyframes loadingAnimation {
+    0% {
+        background-position: -100% 0;
+    }
+
+    100% {
+        background-position: 100% 0;
+    }
 }

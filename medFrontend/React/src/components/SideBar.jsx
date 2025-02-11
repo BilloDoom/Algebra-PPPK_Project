@@ -22,7 +22,7 @@ function SideBar() {
               <li key={index}>
                 <Link to={item.href} className={location.pathname === item.href ? "selected" : ""}>
                   {item.icon && <item.icon size={20} />}
-                  {isExpanded && <span>{item.text}</span>}
+                  <span>{item.text}</span>
                 </Link>
               </li>
             )

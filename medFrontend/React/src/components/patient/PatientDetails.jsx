@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import api from "../../constants/api";
+import "../../styles/patientDetails.css";
 
 const PatientDetails = () => {
   const { id } = useParams();
@@ -68,15 +69,17 @@ const PatientDetails = () => {
   const endedHistories = medicalHistory.filter((history) => history.endDate);
 
   return (
-    <div style={{ padding: "20px" }}>
+    <div className="patient-details-container">
       <h2>Patient Details</h2>
-      <p><strong>Name:</strong> {patient.firstName} {patient.lastName}</p>
-      <p><strong>OIB:</strong> {patient.OIB}</p>
-      <p><strong>Gender:</strong> {patient.gender}</p>
-      <p><strong>Date of Birth:</strong> {new Date(patient.dateOfBirth).toLocaleDateString()}</p>
+      <div className="patient-info">
+        <p><strong>Name:</strong> {patient.firstName} {patient.lastName}</p>
+        <p><strong>OIB:</strong> {patient.OIB}</p>
+        <p><strong>Gender:</strong> {patient.gender}</p>
+        <p><strong>Date of Birth:</strong> {new Date(patient.dateOfBirth).toLocaleDateString()}</p>
+      </div>
 
       <h3>Examinations</h3>
-      <table border="1" cellPadding="10">
+      <table className="patient-table">
         <thead>
           <tr>
             <th>Examination Type</th>
@@ -101,7 +104,7 @@ const PatientDetails = () => {
 
       <h3>Medical History</h3>
       <h4>Active Histories</h4>
-      <table border="1" cellPadding="10">
+      <table className="patient-table">
         <thead>
           <tr>
             <th>Disease</th>
@@ -123,7 +126,7 @@ const PatientDetails = () => {
       </table>
 
       <h4>Ended Histories</h4>
-      <table border="1" cellPadding="10">
+      <table className="patient-table">
         <thead>
           <tr>
             <th>Disease</th>
@@ -147,7 +150,7 @@ const PatientDetails = () => {
       </table>
 
       <h3>Add Medical History</h3>
-      <form onSubmit={addMedicalHistory}>
+      <form className="medical-history-form" onSubmit={addMedicalHistory}>
         <label>Disease:</label>
         <select value={newHistory.diseaseId} onChange={(e) => setNewHistory({ ...newHistory, diseaseId: e.target.value })}>
           <option value="">Select Disease</option>
@@ -160,9 +163,6 @@ const PatientDetails = () => {
 
         <label>Start Date:</label>
         <input type="date" value={newHistory.startDate} onChange={(e) => setNewHistory({ ...newHistory, startDate: e.target.value })} />
-
-        <label>End Date (optional):</label>
-        <input type="date" value={newHistory.endDate} onChange={(e) => setNewHistory({ ...newHistory, endDate: e.target.value })} />
 
         <button type="submit">Add Medical History</button>
       </form>

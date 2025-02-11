@@ -1,0 +1,104 @@
+/* General Styles */
+.patient-details-container {
+    padding: 20px;
+    background-color: var(--background);
+    color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    max-width: 900px;
+    margin: 20px auto;
+}
+
+/* Headings */
+.patient-details-container h2, 
+.patient-details-container h3 {
+    color: var(--primary);
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+}
+
+/* Patient Info */
+.patient-info p {
+    font-size: 1.1rem;
+    margin: 8px 0;
+}
+
+/* Tables */
+.patient-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    background-color: var(--secondary);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.patient-table th, 
+.patient-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+.patient-table th {
+    background-color: var(--primary);
+}
+
+.patient-table tbody tr:hover {
+    background-color: var(--hover);
+}
+
+/* Forms */
+.medical-history-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 15px;
+    background-color: var(--secondary);
+    border-radius: 8px;
+}
+
+.medical-history-form label {
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+.medical-history-form select,
+.medical-history-form input {
+    padding: 8px;
+    font-size: 1rem;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    background-color: var(--background);
+    color: white;
+}
+
+.medical-history-form button {
+    padding: 10px;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: 0.3s ease-in-out;
+    border-radius: 5px;
+}
+
+.medical-history-form button:hover {
+    background-color: var(--hover);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .patient-details-container {
+        width: 90%;
+        padding: 15px;
+    }
+
+    .medical-history-form {
+        flex-direction: column;
+    }
+}

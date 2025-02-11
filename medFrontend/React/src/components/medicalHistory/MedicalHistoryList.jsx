@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import api from "../constants/api";
+import api from "../../constants/api";
 
 function MedicalHistoryList() {
   const [medicalHistory, setMedicalHistory] = useState([]);
