@@ -39,7 +39,12 @@ router.post("/", async (req, res) => {
     try {
         const { diseaseId, patientId, startDate, endDate } = req.body;
         const newHistory = await prisma.medicalHistory.create({
-            data: { diseaseId, patientId, startDate: new Date(startDate), endDate: endDate ? new Date(endDate) : null }
+            data: {
+                diseaseId: parseInt(diseaseId, 10),
+                patientId: parseInt(patientId, 10),
+                startDate: new Date(startDate),
+                endDate: endDate ? new Date(endDate) : null
+            }
         });
         res.status(201).json(newHistory);
     } catch (error) {

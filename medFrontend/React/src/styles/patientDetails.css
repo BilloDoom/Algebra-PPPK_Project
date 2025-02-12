@@ -108,6 +108,16 @@
     background-color: darkred;
 }
 
+.action-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.add-btn {
+    display: flex;
+    gap: 10px;
+}
 
 /* Responsive Design */
 @media (max-width: 768px) {

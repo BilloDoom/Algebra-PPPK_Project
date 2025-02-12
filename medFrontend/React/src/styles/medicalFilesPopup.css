@@ -1,0 +1,125 @@
+/* modal-overlay: Fullscreen background that appears behind the modal */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* modal-content: The actual modal box */
+.modal-content {
+    background: var(--primary);
+    padding: 20px;
+    border-radius: 8px;
+    width: 80%;
+    max-width: 600px;
+    color: var(--text);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Close button inside the modal */
+.close-btn {
+    background: var(--secondary);
+    color: var(--text);
+    padding: 8px 16px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.close-btn:hover {
+    background: var(--hover);
+}
+
+/* Container for images inside the modal */
+.medical-files-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.medical-file img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* Link button style */
+.link-btn {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition: color .3s ease;
+}
+
+.link-btn:hover {
+    color: var(--border);
+}
+
+.link-btn svg {
+    margin-right: 8px;
+}
+
+.upload-btn {
+    background-color: var(--secondary);
+    color: var(--text);
+    padding: 8px 16px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+}
+
+.upload-btn:hover {
+    background: var(--hover);
+}
+
+
+/* Expanded Image Modal */
+.expanded-image-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* Prevent clicks from closing the image modal */
+.expanded-image-container {
+    max-width: 90%;
+    max-height: 80%;
+    overflow: hidden;
+    position: relative;
+    cursor: zoom-in;
+}
+
+/* The expanded image itself */
+.expanded-image {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+    cursor: zoom-in;
+}
+
+/* Styling when zooming is in progress */
+.expanded-image-container {
+    touch-action: none;
+    user-select: none;
+}

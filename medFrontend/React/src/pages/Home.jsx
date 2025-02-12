@@ -4,8 +4,8 @@ import api from "../constants/api";
 import "../styles/home.css";
 
 const Home = () => {
-  const [pendingData, setPendingData] = useState([]);
-  const [completedData, setCompletedData] = useState([]);
+  const [sickPatientsData, setSickPatientsData] = useState([]);
+  const [treatedPatientsData, setTreatedPatientsData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -18,16 +18,42 @@ const Home = () => {
       const response = await api.get("/api/medical-history");
       const histories = response.data;
 
-      const pending = histories.filter((history) => history.endDate === null);
-      const completed = histories.filter((history) => history.endDate !== null);
+      const sickPatients = histories.filter((history) => history.endDate === null);
+      const treatedPatients = histories.filter((history) => history.endDate !== null);
 
-      setPendingData([{ name: "Pending", count: pending.length }]);
-      setCompletedData([{ name: "Completed", count: completed.length }]);
+      // Process sick patients data by startDate
+      const sickData = aggregateByDate(sickPatients, "startDate");
+      setSickPatientsData(sickData);
+
+      // Process treated patients data by endDate
+      const treatedData = aggregateByDate(treatedPatients, "endDate");
+      setTreatedPatientsData(treatedData);
     } catch (err) {
       setError("Failed to load medical history data.");
     } finally {
       setLoading(false);
     }
+  };
+
+  const aggregateByDate = (patients, dateKey) => {
+    const data = {};
+
+    patients.forEach((patient) => {
+      const date = new Date(patient[dateKey]);
+      const month = `${date.getMonth() + 1}-${date.getFullYear()}`;
+
+      if (!data[month]) {
+        data[month] = 0;
+      }
+
+      data[month] += 1;
+    });
+
+    // Convert data object to an array of objects for charting
+    return Object.keys(data).map((month) => ({
+      name: month,
+      count: data[month],
+    }));
   };
 
   return (
@@ -41,9 +67,9 @@ const Home = () => {
       ) : (
         <div className="charts-container">
           <div className="chart-box">
-            <h3>Sick patients</h3>
+            <h3>Sick Patients Started Over Time</h3>
             <ResponsiveContainer width="100%" height={300}>
-              <BarChart data={pendingData}>
+              <BarChart data={sickPatientsData}>
                 <CartesianGrid strokeDasharray="3 3" />
                 <XAxis dataKey="name" />
                 <YAxis />
@@ -55,9 +81,9 @@ const Home = () => {
           </div>
 
           <div className="chart-box">
-            <h3>Treated patients</h3>
+            <h3>Treated Patients Over Time</h3>
             <ResponsiveContainer width="100%" height={300}>
-              <BarChart data={completedData}>
+              <BarChart data={treatedPatientsData}>
                 <CartesianGrid strokeDasharray="3 3" />
                 <XAxis dataKey="name" />
                 <YAxis />

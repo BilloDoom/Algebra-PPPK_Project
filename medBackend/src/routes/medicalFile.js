@@ -1,82 +1,88 @@
 const express = require("express");
+const Minio = require("minio");
+const multer = require("multer");
 const { PrismaClient } = require("@prisma/client");
 
 const router = express.Router();
 const prisma = new PrismaClient();
+const bucket = process.env.MINIO_BUCKET;
 
-router.get("/", async (req, res) => {
+const minioClient = new Minio.Client({
+  endPoint: process.env.MINIO_ENDPOINT,
+  port: parseInt(process.env.MINIO_PORT),
+  useSSL: false,
+  accessKey: process.env.MINIO_ACCESS_KEY,
+  secretKey: process.env.MINIO_SECRET_KEY,
+});
+
+async function ensureBucketExists() {
+  const exists = await minioClient.bucketExists(bucket);
+  if (!exists) {
+    await minioClient.makeBucket(bucket, "us-east-1");
+  }
+}
+
+ensureBucketExists()
+
+const storage = multer.memoryStorage();
+const upload = multer({ storage });
+
+router.post("/upload", upload.single("file"), async (req, res) => {
   try {
-    const medicalFiles = await prisma.medicalFile.findMany({
-      include: { examination: true },
+    if (!req.file) return res.status(400).json({ error: "No file uploaded" });
+
+    const { examinationId } = req.body;
+    const fileName = `${Date.now()}_${req.file.originalname}`;
+
+    await minioClient.putObject(bucket, fileName, req.file.buffer, req.file.size, {
+      "Content-Type": req.file.mimetype,
     });
-    res.json(medicalFiles);
+
+    const fileUrl = `http://localhost:9000/${bucket}/${fileName}`;
+
+    await prisma.medicalFile.create({
+      data: {
+        examinationId: parseInt(examinationId),
+        filePath: fileUrl
+      },
+    });
+
+    res.status(201).json({ message: "File uploaded successfully", fileUrl });
   } catch (error) {
-    res.status(500).json({ error: "Internal server error." });
+    console.error("Upload error:", error);
+    res.status(500).json({ error: "File upload failed" });
   }
 });
 
-router.post("/", async (req, res) => {
+router.get("/examination/:examinationId", async (req, res) => {
   try {
-    const { filePath, examinationId } = req.body;
+    const { examinationId } = req.params;
 
-    if (!filePath || !examinationId) {
-      return res.status(400).json({ error: "filePath and examinationId are required." });
-    }
-
-    const medicalFile = await prisma.medicalFile.create({
-      data: { filePath, examinationId },
+    const files = await prisma.medicalFile.findMany({
+      where: { examinationId: parseInt(examinationId) },
     });
 
-    res.status(201).json(medicalFile);
+    res.json(files);
   } catch (error) {
-    res.status(500).json({ error: "Internal server error." });
+    console.error("Fetch error:", error);
+    res.status(500).json({ error: "Failed to fetch files" });
   }
 });
 
-router.get("/:id", async (req, res) => {
+router.get("/all", async (req, res) => {
   try {
-    const { id } = req.params;
-    const medicalFile = await prisma.medicalFile.findUnique({
-      where: { id: parseInt(id) },
-      include: { examination: true },
+    const files = await prisma.medicalFile.findMany({
+      include: {
+        examination: true,
+      },
     });
 
-    if (!medicalFile) return res.status(404).json({ error: "Medical file not found." });
-
-    res.json(medicalFile);
+    res.json(files);
   } catch (error) {
-    res.status(500).json({ error: "Internal server error." });
+    console.error("Fetch all error:", error);
+    res.status(500).json({ error: "Failed to fetch medical files" });
   }
 });
 
-router.put("/:id", async (req, res) => {
-  try {
-    const { id } = req.params;
-    const { filePath } = req.body;
-
-    const updatedMedicalFile = await prisma.medicalFile.update({
-      where: { id: parseInt(id) },
-      data: { filePath },
-    });
-
-    res.json(updatedMedicalFile);
-  } catch (error) {
-    res.status(500).json({ error: "Internal server error." });
-  }
-});
-
-router.delete("/:id", async (req, res) => {
-  try {
-    const { id } = req.params;
-
-    await prisma.medicalFile.delete({
-      where: { id: parseInt(id) },
-    });
-
-    res.json({ message: "Medical file deleted successfully." });
-  } catch (error) {
-    res.status(500).json({ error: "Internal server error." });
-  }
-});
 
 module.exports = router;

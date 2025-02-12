@@ -1,0 +1,42 @@
+/* prescriptionList.css */
+.prescription-row {
+    background: var(--primary);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.prescription-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.prescription-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    justify-content: space-between;
+    display: flex;
+    align-items: center;
+}
+
+.prescription-list li:last-child {
+    border-bottom: none;
+}
+
+.prescription-list li:hover {
+    background: var(--hover);
+    transition: 0.3s;
+}
+
+.prescription-list p {
+    color: var(--text);
+    text-align: center;
+    margin: 0;
+}
+
+.prescription-row p {
+    text-align: center;
+    color: var(--text);
+}

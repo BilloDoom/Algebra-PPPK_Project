@@ -4,11 +4,12 @@
   "main": "index.js",
   "scripts": {
     "dev": "nodemon src/server.js",
-    "test": "echo \"Error: no test specified\" && exit 1",
     "prisma:seed": "node src/utils/seed.js",
     "prisma:seedPatients": "node src/utils/seedPatients.js",
     "prisma:seedMedicalHistory": "node src/utils/seedMedicalHistory.js",
-    "prisma:seedExaminations": "node src/utils/seedExaminations.js"
+    "prisma:seedExaminations": "node src/utils/seedExaminations.js",
+    "prisma:seedDiseases": "node src/utils/seedDiseases.js",
+    "prisma:seedDoctors": "node src/utils/seedDoctors.js"
   },
   "keywords": [],
   "author": "",
@@ -22,6 +23,8 @@
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
     "jsonwebtoken": "^9.0.2",
+    "minio": "^8.0.4",
+    "multer": "^1.4.5-lts.1",
     "prisma": "^6.3.0"
   },
   "devDependencies": {

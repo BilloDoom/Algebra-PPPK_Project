@@ -6,7 +6,9 @@
         "src/utils/seed.js",
         "src/utils/seedPatients.js",
         "src/utils/seedMedicalHistory.js",
-        "src/utils/seedExaminations.js"
+        "src/utils/seedExaminations.js",
+        "src/utils/seedDiseases.js",
+        "src/utils/seedDoctors.js"
     ],
     "ext": "js,json"
 }

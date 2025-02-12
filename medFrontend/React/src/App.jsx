@@ -6,7 +6,6 @@ import Login from "./pages/auth/login";
 import Register from "./pages/auth/register";
 import Diseases from "./pages/Diseases";
 import Examinations from "./pages/Examinations";
-import Prescriptions from "./pages/Prescriptions";
 import PatientDetails from "./components/patient/PatientDetails";
 import AddPatient from "./components/patient/AddPatient ";
 import EditPatient from "./components/patient/EditPatient";
@@ -32,7 +31,6 @@ function App() {
           <Route path="/medical-history" element={<MedicalHistory />} />
 
           <Route path="/diseases" element={<Diseases />} />
-          <Route path="/prescriptions" element={<Prescriptions />} />
         </Routes>
       </div>
     </div>

@@ -1,7 +1,11 @@
 import React, { useEffect, useState } from "react";
+import { PillBottle, FileImage } from "lucide-react";
 import { useParams } from "react-router-dom";
 import api from "../../constants/api";
 import "../../styles/patientDetails.css";
+import PrescriptionList from "../prescription/PrescriptionList";
+import PrescriptionForm from "../prescription/PrescriptionForm";
+import MedicalFilesPopup from "../MedicalFilesPopup";
 
 const PatientDetails = () => {
   const { id } = useParams();
@@ -15,6 +19,10 @@ const PatientDetails = () => {
   });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [prescriptionModal, setPrescriptionModal] = useState(null);
+  const [visiblePrescriptions, setVisiblePrescriptions] = useState({});
+  const [isPopupOpen, setIsPopupOpen] = useState(false);
+  const [selectedExaminationId, setSelectedExaminationId] = useState(null);
 
   useEffect(() => {
     fetchPatientDetails();
@@ -84,6 +92,24 @@ const PatientDetails = () => {
     }
   };
 
+  const togglePrescriptions = (examId) => {
+    setVisiblePrescriptions((prev) => ({
+      ...prev,
+      [examId]: !prev[examId],
+    }));
+  };
+
+  const openMedicalFilesPopup = (examId) => {
+    setSelectedExaminationId(examId);
+    setIsPopupOpen(true);
+  };
+
+  const closePopup = () => {
+    setIsPopupOpen(false);
+    setSelectedExaminationId(null);
+  };
+
+
   if (loading) return <p>Loading patient details...</p>;
   if (error) return <p>{error}</p>;
 
@@ -101,32 +127,48 @@ const PatientDetails = () => {
       </div>
 
       <h3>Examinations</h3>
-      <table className="patient-table">
-        <thead>
-          <tr>
-            <th>Examination Type</th>
-            <th>Date</th>
-            <th>Doctor</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody>
-          {patient.examinations.length > 0 ? (
-            patient.examinations.map((exam) => (
-              <tr key={exam.id}>
+      <tbody className="patient-table">
+        {patient.examinations.length > 0 ? (
+          patient.examinations.map((exam) => (
+            <React.Fragment key={exam.id}>
+              <tr>
                 <td>{exam.examinationType.fullName}</td>
                 <td>{new Date(exam.dateTime).toLocaleString()}</td>
                 <td>{exam.doctor.firstName} {exam.doctor.lastName}</td>
+                <td className="action-btns">
+                  <button className="toggle-btn" onClick={() => togglePrescriptions(exam.id)}>
+                    {visiblePrescriptions[exam.id] ? "Hide Prescriptions" : "Show Prescriptions"}
+                  </button>
+                  <button className="add-btn" onClick={() => setPrescriptionModal(exam.id)}>
+                    <PillBottle size={20} />
+                    Add Prescription
+                  </button>
+                </td>
                 <td>
-                  <button className="delete-btn" onClick={() => deleteExamination(exam.id)}>Delete</button>
+                  <button className="link-btn" onClick={() => openMedicalFilesPopup(exam.id)}>
+                    <FileImage size={40} />
+                  </button>
                 </td>
               </tr>
-            ))
-          ) : (
-            <tr><td colSpan="4">No examinations found.</td></tr>
-          )}
-        </tbody>
-      </table>
+              <MedicalFilesPopup
+                isOpen={isPopupOpen}
+                onClose={closePopup}
+                examinationId={selectedExaminationId}
+              />
+              {visiblePrescriptions[exam.id] && <PrescriptionList examinationId={exam.id} />}
+            </React.Fragment>
+          ))
+        ) : (
+          <tr><td colSpan="4">No examinations found.</td></tr>
+        )}
+      </tbody>
+      {prescriptionModal && (
+        <PrescriptionForm
+          examinationId={prescriptionModal}
+          onClose={() => setPrescriptionModal(null)}
+          refreshPrescriptions={() => fetchPatientDetails()}
+        />
+      )}
 
       <h3>Medical History</h3>
       <h4>Active Histories</h4>

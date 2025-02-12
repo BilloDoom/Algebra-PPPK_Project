@@ -15,6 +15,28 @@ router.get("/", async (req, res) => {
   }
 });
 
+router.get("/examination/:examinationId", async (req, res) => {
+  const { examinationId } = req.params;
+  try {
+    const prescriptions = await prisma.prescription.findMany({
+      where: {
+        examinationId: Number(examinationId),
+      },
+      include: {
+        examination: true,
+      },
+    });
+
+    if (prescriptions.length === 0) {
+      return res.status(404).json({ message: "No prescriptions found for this examination" });
+    }
+    
+    res.json(prescriptions);
+  } catch (error) {
+    res.status(500).json({ error: "Internal server error." });
+  }
+});
+
 router.post("/", async (req, res) => {
   try {
     const { description, examinationId } = req.body;

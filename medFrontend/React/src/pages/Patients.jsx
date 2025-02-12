@@ -2,7 +2,7 @@ import PatientsList from "../components/patient/PatientsList";
 
 function Patients() {
   return (
-    <div className="page">
+    <div>
       <PatientsList />
     </div>
   );
