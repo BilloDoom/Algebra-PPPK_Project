@@ -1,4 +1,4 @@
-import ExaminationsList from "../components/examination/examinationsList";
+import ExaminationsList from "../components/examination/ExaminationsList";
 
 function ExaminationsPage() {
   return (
