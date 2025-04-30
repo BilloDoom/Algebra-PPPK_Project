@@ -3,7 +3,7 @@ import Home from "./pages/Home";
 import Patients from "./pages/Patients";
 import SideBar from "./components/SideBar";
 import Login from "./pages/auth/Login";
-import Register from "./pages/auth/register";
+import Register from "./pages/auth/Register";
 import Diseases from "./pages/Diseases";
 import Examinations from "./pages/Examinations";
 import PatientDetails from "./components/patient/PatientDetails";
