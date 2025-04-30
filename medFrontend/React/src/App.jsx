@@ -2,7 +2,7 @@ import { Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
 import Patients from "./pages/Patients";
 import SideBar from "./components/SideBar";
-import Login from "./pages/auth/login";
+import Login from "./pages/auth/Login";
 import Register from "./pages/auth/register";
 import Diseases from "./pages/Diseases";
 import Examinations from "./pages/Examinations";
